@@ -30,19 +30,19 @@ The package import is irrelevant. `ListTile` from `material.dart` is fine. A sto
 
 ## Widgets to REPLACE (strong Material identity)
 
-These widgets have a distinctive Android look that is hard to remove through styling alone. Replace them with custom implementations:
+These widgets have a distinctive Android look that is hard to remove through styling alone. Replace them, using the Orient UI component when one exists (copy it as described in the `flutter-orient-ui` skill), and a custom implementation otherwise:
 
-| Widget                              | Why                                                  | Alternative                              |
-| ----------------------------------- | ---------------------------------------------------- | ---------------------------------------- |
-| `FloatingActionButton`              | Signature Android pattern, Apple has no equivalent   | Custom positioned button                 |
-| `BottomNavigationBar`               | Material 3 styling, pill-shaped indicator            | Custom tab bar (`CupertinoTabBar`-style) |
-| `NavigationRail`                    | Desktop Material pattern                             | Custom navigation panel                  |
-| `MaterialBanner`                    | Material-specific pattern                            | Custom banner                            |
-| `Drawer`                            | Android hamburger menu pattern                       | Custom slide panel or bottom sheet       |
-| `SnackBar`                          | Bottom-anchored Material toast                       | Custom toast / overlay notification      |
-| `Chip` / `InputChip` / `FilterChip` | Material 3 shape and elevation                       | Custom tag or selection widget           |
-| `ExpansionTile`                     | Material ripple + divider styling                    | Custom expandable with Cupertino feel    |
-| `BottomSheet` (default)             | Material drag handle + rounded corners Android-style | Custom modal with iOS-style presentation |
+| Widget                              | Why                                                  | Replacement                                         |
+| ----------------------------------- | ---------------------------------------------------- | --------------------------------------------------- |
+| `FloatingActionButton`              | Signature Android pattern, Apple has no equivalent   | Orient UI `Button` in a custom position             |
+| `BottomNavigationBar`               | Material 3 styling, pill-shaped indicator            | Orient UI `NavBar`                                  |
+| `NavigationRail`                    | Desktop Material pattern                             | Orient UI `NavBar` (rail mode on desktop)           |
+| `MaterialBanner`                    | Material-specific pattern                            | Orient UI `InfoBanner`                              |
+| `Drawer`                            | Android hamburger menu pattern                       | Orient UI `NavBar`, or a custom slide panel         |
+| `SnackBar`                          | Bottom-anchored Material toast                       | Orient UI `Toast`                                   |
+| `Chip` / `InputChip` / `FilterChip` | Material 3 shape and elevation                       | Orient UI `Tag`, `SingleChoice`, `MultiChoice`      |
+| `ExpansionTile`                     | Material ripple + divider styling                    | Custom expandable with Cupertino feel               |
+| `BottomSheet` (default)             | Material drag handle + rounded corners Android-style | Orient UI `Popup`, or a custom iOS-style modal      |
 
 ---
 
@@ -125,25 +125,52 @@ Only when the interaction pattern genuinely doesn't match any existing widget:
 
 ## Theming strategy
 
-Prefer global theming over per-widget styling to maintain consistency:
+The single source of truth for colors, radii, and typography is `lib/app/app.style.dart` (the Orient UI `Style` tokens, see the `flutter-orient-ui` skill). `ThemeData` is only an adapter: it styles the Material widgets that are kept, and it reads every value from those tokens.
+
+- Read tokens with `context.style.colors`, `context.style.typography`, and `Style.radii`.
+- Never hardcode a color or radius in `ThemeData` or in a widget: add or reuse a token in `app.style.dart` instead.
+- Build `ThemeData` in `MaterialApp.builder`, so it follows the same brightness as `Style`:
 
 ```dart
-ThemeData(
-  // Remove Material 3 visual signatures
-  splashFactory: InkSparkle.splashFactory, // or NoSplash.splashFactory for iOS feel
-  cardTheme: CardTheme(
-    elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+MaterialApp(
+  builder: (context, child) => Theme(
+    data: buildAppTheme(context.style),
+    child: child!,
   ),
-  listTileTheme: ListTileThemeData(
-    contentPadding: EdgeInsets.symmetric(horizontal: 16),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-  ),
-  appBarTheme: AppBarTheme(
-    elevation: 0,
-    scrolledUnderElevation: 0,
-  ),
+  // ...
 )
+```
+
+```dart
+ThemeData buildAppTheme(Style style) {
+  final colors = style.colors;
+  final radius = BorderRadius.circular(Style.radii.medium);
+
+  return ThemeData(
+    brightness: style.brightness,
+    scaffoldBackgroundColor: colors.background,
+    // Remove Material 3 visual signatures
+    splashFactory: NoSplash.splashFactory, // or InkSparkle.splashFactory to keep ripples
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: colors.surfaceContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: colors.border),
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Style.radii.small)),
+    ),
+    appBarTheme: AppBarTheme(
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      backgroundColor: colors.background,
+      foregroundColor: colors.foreground,
+    ),
+  );
+}
 ```
 
 ---

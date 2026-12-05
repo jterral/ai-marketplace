@@ -17,7 +17,7 @@ Whenever a Flutter task involves creating new files, widgets, screens, providers
 lib/
 ├── app/                          # App-level config
 │   ├── app.dart                  # MaterialApp / entry point
-│   ├── app.style.dart            # Design tokens / style
+│   ├── app.style.dart            # Design tokens (Orient UI `Style`), single source for colors, radii, typography
 │   └── app.router.dart           # Navigation / routing
 │
 ├── features/{feature_name}/      # Feature modules
@@ -94,6 +94,8 @@ Only when **all** of these are true:
 - Low-level UI primitive (button, card, popup, toast, spinner…)
 
 If in doubt → keep it in the feature's `presentation/widgets/`. Move to `shared/` later if reuse actually happens.
+
+**Exception — Orient UI components:** components copied from Orient UI (see the `flutter-orient-ui` skill) always go in `shared/widgets/`, even when only one feature uses them so far. They are the project's design-system primitives, not feature widgets.
 
 ---
 
