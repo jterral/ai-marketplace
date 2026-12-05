@@ -131,6 +131,8 @@ final colors = context.style.colors;
 final typography = context.style.typography;
 ```
 
+Material widgets that are kept (`AppBar`, `ListTile`, `Card`…) are styled through a `ThemeData` built from these same tokens — see the "Theming strategy" section of the `flutter-style` skill.
+
 ---
 
 ## Dark mode (if needed)
