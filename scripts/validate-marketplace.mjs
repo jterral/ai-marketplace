@@ -124,7 +124,7 @@ for (const dirName of subdirs(join(root, "plugins"))) {
 
 // --- Documentation drift ------------------------------------------------------
 
-for (const docName of ["README.md", "CLAUDE.md"]) {
+for (const docName of ["README.md", "AGENTS.md"]) {
   const docFile = join(root, docName);
   if (!existsSync(docFile)) continue;
   const doc = read(docFile);
