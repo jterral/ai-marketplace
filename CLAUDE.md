@@ -173,11 +173,11 @@ Changes are tracked in `apm.lock.yaml`.
 
 ### Pre-commit Hooks
 
-Conventional Commits are enforced via pre-commit hooks (`.pre-commit-config.yaml`):
+Conventional Commits are enforced via git hooks (`.pre-commit-config.yaml`), run with [prek](https://prek.j178.dev/) through the shared mise tasks:
 
 ```bash
-pre-commit install      # Install hooks
-pre-commit run --all    # Validate all files
+mise run pre-commit:install   # Install hooks
+mise run pre-commit:run-all   # Validate all files
 ```
 
 ### Tool Versions
@@ -186,7 +186,7 @@ Managed via `mise.toml`:
 
 ```bash
 mise install            # Install all tools from mise.toml
-mise sync               # Update tool versions
+mise tasks ls           # List available tasks
 ```
 
 ### CI/CD
