@@ -12,5 +12,4 @@ experimental = true
 includes = [
   "git::https://github.com/jterral/mise-tasks.git//tasks/pre-commit?ref=v5",
   "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v5",
-  ".mise-tasks",
 ]
