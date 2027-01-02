@@ -7,7 +7,7 @@ description: PR title and description format using Conventional Commit types and
 
 - **Git**: Branch must be pushed to remote before creating a PR
 - **GitHub access**: Must have write access to the repository
-- **PR template**: `.github/PULL_REQUEST_TEMPLATE.md` should exist in the repository
+- **PR template**: `.github/pull_request_template.md` should exist in the repository
 
 ## Titles
 
@@ -33,7 +33,7 @@ When creating a PR via the GitHub MCP `create_pull_request` tool:
 
 ## Description
 
-The PR description should use the template found in `.github/PULL_REQUEST_TEMPLATE.md`.
+The PR description should use the template found in `.github/pull_request_template.md`.
 
 If the template is not present, use the following template:
 
@@ -44,14 +44,14 @@ If the template is not present, use the following template:
 
 - Please include a summary of the changes, as a list of bullet points.
 
-## 💡 Types of changes
+## 💡 Type of Change
 
-<!--- Put an `x` in all the boxes that apply. -->
+Please select options that are relevant to your changes:
 
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] ✨ New feature (non-breaking change which adds functionality)
-- [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)
-- [ ] 📚 Documentation (change or add documentation)
-- [ ] 🏗️ Chore (maintenance, cleanup, tooling, deps)
-- [ ] 🧹 Clean code (refactor code without changing functionality)
+- [ ] ✨ New feature (`feat`): non-breaking change which adds functionality
+- [ ] 🐛 Bug fix (`fix`): non-breaking change which fixes an issue
+- [ ] ♻️ Refactoring (`refactor`): code change which neither fixes a bug nor adds a feature
+- [ ] 🏗️ Chore (`chore`): maintenance, cleanup, tooling, deps
+- [ ] 📚 Documentation (`docs`): documentation only change
+- [ ] ⚠️ Breaking change (`!` in the title): fix or feature that would cause existing functionality to not work as expected
 ```
